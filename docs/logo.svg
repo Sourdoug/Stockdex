@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <title>Stockdex</title>
+  <defs>
+    <radialGradient id="bg" cx="0.5" cy="0.3" r="0.85">
+      <stop offset="0" stop-color="#17473f"/>
+      <stop offset="1" stop-color="#061317"/>
+    </radialGradient>
+    <linearGradient id="up" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#5ff0b0"/>
+      <stop offset="1" stop-color="#1fa874"/>
+    </linearGradient>
+    <linearGradient id="down" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff8080"/>
+      <stop offset="1" stop-color="#c94848"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#e0a92e"/>
+      <stop offset="1" stop-color="#ffe07a"/>
+    </linearGradient>
+    <clipPath id="disc"><circle cx="256" cy="256" r="256"/></clipPath>
+  </defs>
+
+  <g clip-path="url(#disc)">
+    <rect width="512" height="512" fill="url(#bg)"/>
+
+    <!-- grille du graphique -->
+    <g stroke="#2f6b5f" stroke-width="2" opacity="0.45">
+      <line x1="0" y1="140" x2="512" y2="140"/>
+      <line x1="0" y1="220" x2="512" y2="220"/>
+      <line x1="0" y1="300" x2="512" y2="300"/>
+      <line x1="0" y1="380" x2="512" y2="380"/>
+    </g>
+
+    <!-- chandeliers : la tendance monte -->
+    <g stroke-width="6" stroke-linecap="round">
+      <line x1="128" y1="322" x2="128" y2="410" stroke="#1fa874"/>
+      <rect x="108" y="340" width="40" height="52" rx="6" fill="url(#up)"/>
+
+      <line x1="192" y1="300" x2="192" y2="380" stroke="#c94848"/>
+      <rect x="172" y="318" width="40" height="44" rx="6" fill="url(#down)"/>
+
+      <line x1="256" y1="240" x2="256" y2="356" stroke="#1fa874"/>
+      <rect x="236" y="262" width="40" height="78" rx="6" fill="url(#up)"/>
+
+      <line x1="320" y1="232" x2="320" y2="306" stroke="#c94848"/>
+      <rect x="300" y="248" width="40" height="42" rx="6" fill="url(#down)"/>
+
+      <line x1="384" y1="136" x2="384" y2="280" stroke="#1fa874"/>
+      <rect x="364" y="160" width="40" height="102" rx="6" fill="url(#up)"/>
+    </g>
+
+    <!-- flèche dorée qui grimpe (contour sombre pour la détacher des bougies) -->
+    <path d="M78 392 L160 316 L220 334 L290 232 L344 252 L418 140"
+          fill="none" stroke="#061317" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M440 106 L392 128 L436 158 Z" fill="#061317" stroke="#061317" stroke-width="14" stroke-linejoin="round"/>
+    <path d="M78 392 L160 316 L220 334 L290 232 L344 252 L418 140"
+          fill="none" stroke="url(#gold)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M440 106 L396 126 L440 154 Z" fill="#ffe07a" stroke="#ffe07a" stroke-width="6" stroke-linejoin="round"/>
+
+    <!-- pièce -->
+    <g transform="translate(150 150)">
+      <circle r="44" fill="#061317"/>
+      <circle r="36" fill="url(#gold)"/>
+      <circle r="27" fill="none" stroke="#b9831c" stroke-width="4"/>
+      <path d="M-8 -14 Q-16 -14 -16 -6 Q-16 2 0 2 Q16 2 16 10 Q16 18 6 18 L-12 18 M0 -22 L0 26 M8 -14 L14 -14"
+            fill="none" stroke="#8a5f10" stroke-width="6" stroke-linecap="round"/>
+    </g>
+
+    <!-- étincelle -->
+    <path d="M436 320 L442 336 L458 342 L442 348 L436 364 L430 348 L414 342 L430 336 Z" fill="#fff4c2" opacity="0.85"/>
+    <path d="M232 128 L235 137 L244 140 L235 143 L232 152 L229 143 L220 140 L229 137 Z" fill="#fff4c2" opacity="0.6"/>
+  </g>
+</svg>
