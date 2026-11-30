@@ -70,101 +70,101 @@ test('recherche d\'un actif par code, nom ou début de nom', () => {
 test('ignore les messages sans préfixe, de bots, ou les commandes inconnues', async () => {
   assert.equal((await run('marche')).length, 0);
   assert.equal((await run('!marche')).length, 0); // préfixe du bot de pêche
-  assert.equal((await run('$pecher')).length, 0);
-  const bot = fakeMessage('$marche');
+  assert.equal((await run('?pecher')).length, 0);
+  const bot = fakeMessage('?marche');
   bot.author.bot = true;
   await handleMessage(bot);
   assert.equal(bot.replies.length, 0);
 });
 
 test('serveur non activé : seules aide et activer répondent', async () => {
-  const [locked] = await run('$marche', { guildId: 'g2' });
+  const [locked] = await run('?marche', { guildId: 'g2' });
   assert.match(locked.content, /pas encore activé/);
-  const [help] = await run('$aide', { guildId: 'g2' });
+  const [help] = await run('?aide', { guildId: 'g2' });
   assert.ok(help.embeds);
-  const [bad] = await run('$activer mauvaise', { guildId: 'g2', admin: true });
+  const [bad] = await run('?activer mauvaise', { guildId: 'g2', admin: true });
   assert.match(bad.content, /Clé invalide/);
-  const [ok] = await run('$activer sesame-test', { guildId: 'g2', admin: true });
+  const [ok] = await run('?activer sesame-test', { guildId: 'g2', admin: true });
   assert.match(ok.content, /Serveur activé/);
-  const [market] = await run('$m', { guildId: 'g2' });
+  const [market] = await run('?m', { guildId: 'g2' });
   assert.ok(market.embeds);
 });
 
-test('$marche et $cours affichent les cours', async () => {
-  const [m] = await run('$marche');
+test('?marche et ?cours affichent les cours', async () => {
+  const [m] = await run('?marche');
   assert.match(text(m), /NEBM/);
   assert.match(text(m), /MiaouCoin/);
-  const [c] = await run('$cours ethernite');
+  const [c] = await run('?cours ethernite');
   assert.match(text(c), /Ethernité \(ETN\)/);
-  const [unknown] = await run('$cours zzz');
+  const [unknown] = await run('?cours zzz');
   assert.match(unknown.content, /Actif inconnu/);
 });
 
 test('parcours complet : fonder, encaisser, améliorer, acheter, vendre, portefeuille', async () => {
   const opts = { userId: 'p1' };
-  const [found] = await run('$fonder Pizzas Martin', opts);
+  const [found] = await run('?fonder Pizzas Martin', opts);
   assert.match(text(found), /Pizzas Martin est née/);
 
   const player = storage.getPlayer('p1');
   player.company.lastUpdate -= 3 * 3_600_000; // 3 h plus tard
-  const [collect] = await run('$encaisser', opts);
+  const [collect] = await run('?encaisser', opts);
   assert.match(text(collect), /vous rapporte/);
 
-  const [list] = await run('$ameliorer', opts);
+  const [list] = await run('?ameliorer', opts);
   assert.match(text(list), /Employés/);
-  const [up] = await run('$ameliorer employés', opts);
+  const [up] = await run('?ameliorer employés', opts);
   assert.match(text(up), /2 stagiaires/);
 
-  const [buy] = await run('$acheter DORV 5', opts);
+  const [buy] = await run('?acheter DORV 5', opts);
   assert.match(text(buy), /achète/);
   assert.equal(player.holdings.DORV.qty, 5);
-  const [noQty] = await run('$acheter DORV', opts);
+  const [noQty] = await run('?acheter DORV', opts);
   assert.match(noQty.content, /Indiquez une quantité/);
 
-  const [pf] = await run('$pf', opts);
+  const [pf] = await run('?pf', opts);
   assert.match(text(pf), /DORV/);
 
-  const [sell] = await run('$vendre dorval', opts);
+  const [sell] = await run('?vendre dorval', opts);
   assert.match(text(sell), /vend/);
   assert.equal(player.holdings.DORV, undefined);
 
-  const [ent] = await run('$ent', opts);
+  const [ent] = await run('?ent', opts);
   assert.match(text(ent), /Pizzas Martin/);
   assert.equal(ent.flags, undefined); // pas d'éphémère hors slash
 });
 
-test('$travailler puis temps d\'attente', async () => {
-  const [w] = await run('$w', { userId: 'p2' });
+test('?travailler puis temps d\'attente', async () => {
+  const [w] = await run('?w', { userId: 'p2' });
   assert.match(text(w), /gagné/);
-  const [again] = await run('$travailler', { userId: 'p2' });
+  const [again] = await run('?travailler', { userId: 'p2' });
   assert.match(again.content, /Réessayez dans/);
 });
 
-test('$ipo refuse une petite entreprise', async () => {
-  await run('$fonder Mini', { userId: 'p3' });
-  const [res] = await run('$ipo', { userId: 'p3' });
+test('?ipo refuse une petite entreprise', async () => {
+  await run('?fonder Mini', { userId: 'p3' });
+  const [res] = await run('?ipo', { userId: 'p3' });
   assert.match(res.content, /trop petite/);
 });
 
-test('$classement trie par patrimoine', async () => {
+test('?classement trie par patrimoine', async () => {
   storage.getPlayer('riche').coins = 9_999_999;
-  const [top] = await run('$top');
+  const [top] = await run('?top');
   assert.match(text(top), /🥇 joueur-riche/);
 });
 
-test('commandes admin : refusées sans permission, $give et $salon avec', async () => {
+test('commandes admin : refusées sans permission, ?give et ?salon avec', async () => {
   const target = { id: 'cible', bot: false, username: 'cible' };
   const mentions = { users: { first: () => target, find: () => target } };
-  const [denied] = await run('$give @cible 500', { mentions });
+  const [denied] = await run('?give @cible 500', { mentions });
   assert.match(denied.content, /réservée aux administrateurs/);
   const before = storage.getPlayer('cible').coins;
-  await run('$give @cible 500', { mentions, admin: true });
+  await run('?give @cible 500', { mentions, admin: true });
   assert.equal(storage.getPlayer('cible').coins, before + 500);
 
-  const [salon] = await run('$salon', { admin: true });
+  const [salon] = await run('?salon', { admin: true });
   assert.match(salon.content, /publiées dans <#c1>/);
   assert.deepEqual(guilds.newsTargets(), ['c1']);
-  await run('$salon off', { admin: true });
+  await run('?salon off', { admin: true });
   assert.deepEqual(guilds.newsTargets(), []);
 });
 

@@ -16,7 +16,7 @@ const { UPGRADES, UPGRADE_KEYS, ECONOMY } = require('./data/company');
 const { findAsset, findUpgrade, suggestAssets, normalize } = require('./match');
 const f = require('./format');
 
-const PREFIX = process.env.PREFIX || '$';
+const PREFIX = process.env.PREFIX || '?';
 const MAX_GIVE = 10_000_000;
 const COLORS = { up: 0x2ecc71, down: 0xe74c3c, info: 0x3498db, gold: 0xf1c40f, company: 0x9b59b6 };
 

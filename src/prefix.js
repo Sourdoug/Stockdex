@@ -1,4 +1,4 @@
-// Commandes avec préfixe dans le chat (par défaut « $ », pour ne pas croiser le bot de pêche en « ! »).
+// Commandes avec préfixe dans le chat (par défaut « ? », pour ne pas croiser le bot de pêche en « ! »).
 // Elles réutilisent les mêmes réponses que les commandes slash.
 const { handlers, isAdmin, parseQty, PREFIX, NOT_ACTIVATED } = require('./commands');
 const { normalize } = require('./match');
