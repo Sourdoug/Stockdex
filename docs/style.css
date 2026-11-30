@@ -1,0 +1,137 @@
+:root {
+  --bg: #061317;
+  --bg-2: #0b2420;
+  --card: #0f322b;
+  --line: #1f5045;
+  --text: #e9f5f0;
+  --muted: #9cc2b5;
+  --accent: #3fd99a;
+  --accent-2: #f5c84c;
+  --discord: #5865f2;
+  --radius: 14px;
+  --max: 1080px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+a { color: var(--accent); }
+
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+/* ---------- En-tête ---------- */
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(6, 19, 23, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; color: var(--text); text-decoration: none; }
+.brand span { font-size: 1.6rem; }
+.nav-links { display: flex; gap: 22px; }
+.nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; }
+.nav-links a:hover { color: var(--text); }
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 22px; border-radius: 999px;
+  font-weight: 700; text-decoration: none; transition: transform .15s, filter .15s;
+}
+.btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.btn-discord { background: var(--discord); color: #fff; }
+.btn-ghost { border: 1px solid var(--line); color: var(--text); }
+.nav .btn { padding: 8px 16px; font-size: .9rem; }
+
+/* ---------- Héros ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  padding: 90px 0 100px;
+  background: radial-gradient(1200px 500px at 70% -10%, #17473f 0%, transparent 60%), var(--bg);
+  text-align: center;
+}
+.hero h1 { font-size: clamp(2.4rem, 6vw, 4rem); line-height: 1.1; margin: 0 0 16px; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero p.lead { font-size: 1.2rem; color: var(--muted); max-width: 620px; margin: 0 auto 32px; }
+.hero .actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.hero-logo { width: 140px; height: 140px; border-radius: 50%; box-shadow: 0 10px 40px rgba(63, 217, 154, .25); animation: rise 4s ease-in-out infinite; }
+@keyframes rise { 50% { transform: translateY(-8px); } }
+.brand img { width: 32px; height: 32px; border-radius: 50%; }
+
+/* ---------- Sections ---------- */
+section { padding: 70px 0; }
+section.alt { background: var(--bg-2); }
+h2 { font-size: 2rem; margin: 0 0 8px; text-align: center; }
+.subtitle { text-align: center; color: var(--muted); margin: 0 auto 40px; max-width: 600px; }
+
+.grid { display: grid; gap: 18px; grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 960px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 540px) { .grid { grid-template-columns: 1fr; } }
+.card {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 22px;
+}
+.card .icon { font-size: 2rem; }
+.card h3 { margin: 8px 0 6px; }
+.card p { margin: 0; color: var(--muted); }
+
+/* ---------- Commandes ---------- */
+.commands { width: 100%; border-collapse: collapse; background: var(--card); border-radius: var(--radius); overflow: hidden; }
+.commands th, .commands td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+.commands th { background: #14403a; font-size: .85rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); }
+.commands tr:last-child td { border-bottom: 0; }
+code {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  background: #08201b; border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; font-size: .9em;
+}
+.table-scroll { overflow-x: auto; }
+
+/* ---------- Bandeau des cours ---------- */
+.tickers { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.pill { padding: 8px 16px; border-radius: 999px; font-weight: 600; border: 1px solid var(--line); background: var(--card); }
+.pill b { color: var(--text); margin-right: 6px; font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+.pill.crypto { border-color: #7a6a2d; }
+.pill.meme { border-color: #a04848; }
+
+/* ---------- Étapes ---------- */
+.steps { counter-reset: s; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.steps .card { position: relative; padding-top: 46px; }
+.steps .card::before {
+  counter-increment: s; content: counter(s);
+  position: absolute; top: 14px; left: 22px;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--accent); color: var(--bg); font-weight: 800; display: grid; place-items: center; font-size: .9rem;
+}
+
+/* ---------- Appel final ---------- */
+.cta { text-align: center; }
+.cta p { color: var(--muted); }
+
+/* ---------- Pages légales ---------- */
+.legal { max-width: 780px; margin: 0 auto; padding: 50px 20px 80px; }
+.legal h1 { font-size: 2.2rem; margin-bottom: 4px; }
+.legal .updated { color: var(--muted); margin-top: 0; }
+.legal h2 { text-align: left; font-size: 1.3rem; margin-top: 36px; }
+.legal li { margin-bottom: 6px; }
+.note { background: var(--card); border-left: 4px solid var(--accent); padding: 14px 18px; border-radius: 8px; }
+
+/* ---------- Pied de page ---------- */
+footer { border-top: 1px solid var(--line); padding: 30px 0; color: var(--muted); font-size: .9rem; }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+footer a { color: var(--muted); margin-left: 16px; }
+footer a:first-child { margin-left: 0; }
+
+@media (max-width: 640px) {
+  .nav-links { display: none; }
+  .hero { padding: 60px 0 80px; }
+}
